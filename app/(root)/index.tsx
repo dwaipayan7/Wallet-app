@@ -2,12 +2,13 @@ import {
   Alert,
   FlatList,
   Image,
+  RefreshControl,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { SignedIn, SignedOut, useUser } from "@clerk/clerk-expo";
 import { Link, useRouter } from "expo-router";
 import { SignOutButton } from "../../components/SignOutButton";
@@ -20,6 +21,9 @@ import TransactionItem from "@/components/TransactionItem";
 import NoTransactionsFound from "@/components/NoTransactionsFound";
 const index = () => {
   const { user } = useUser();
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const [refresh, setRefresh] = useState(false);
+
   const { transaction, summary, isLoading, loadData, deleteTransactions } =
     useTransactions(user?.id);
 
@@ -32,6 +36,13 @@ const index = () => {
     ])
   }
 
+  const onRefresh = async() => {
+    setRefresh(true);
+    await loadData();
+    setRefresh(false);
+  }
+
+
   useEffect(() => {
     loadData();
   }, [loadData]);
@@ -43,7 +54,7 @@ const index = () => {
   console.log("Transactions: ", summary);
   console.log("====================================");
 
-  if (isLoading) {
+  if (isLoading && !refresh) {
     return <PageLoader />;
   }
 
@@ -97,6 +108,8 @@ const index = () => {
           <TransactionItem item={item} onDelete={() => handleDelete(item)} />
         )}
         ListEmptyComponent={<NoTransactionsFound/>}
+        showsVerticalScrollIndicator = {false}
+        refreshControl={<RefreshControl refreshing={refresh} onRefresh={() => onRefresh()} />}
       />
     </View>
   );
