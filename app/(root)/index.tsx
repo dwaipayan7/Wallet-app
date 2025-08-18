@@ -105,7 +105,7 @@ const index = () => {
         data={transaction}
         contentContainerStyle={styles.transactionsListContent}
         renderItem={({ item }) => (
-          <TransactionItem item={item} onDelete={() => handleDelete(item)} />
+          <TransactionItem item={item} onDelete={() => handleDelete(item.id)} />
         )}
         ListEmptyComponent={<NoTransactionsFound/>}
         showsVerticalScrollIndicator = {false}

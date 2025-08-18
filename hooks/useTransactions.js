@@ -1,8 +1,9 @@
 import { useCallback, useState } from "react";
 import { Alert } from "react-native";
+import {APP_URL} from "../constants/api"
 
 export const useTransactions = (userId) => {
-  const APP_URL = "https://backend-transaction-app.onrender.com/api/transactions";
+  // const APP_URL = "https://backend-transaction-app.onrender.com/api/transactions";
 
   const [transaction, setTransaction] = useState([]);
   const [summary, setSummary] = useState({ balance: 0, income: 0, expenses: 0 });

@@ -1,0 +1,1 @@
+export const APP_URL = "https://backend-transaction-app.onrender.com/api/transactions";

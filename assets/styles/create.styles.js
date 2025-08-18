@@ -19,6 +19,9 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "600",
     color: COLORS.text,
+    // alignSelf: 'center',
+    // justifyContent: 'center',
+    // alignItems: 'center'
   },
   backButton: {
     padding: 5,
@@ -122,6 +125,7 @@ export const styles = StyleSheet.create({
     color: COLORS.text,
     marginBottom: 15,
     marginTop: 10,
+    // marginLeft: 10,
     flexDirection: "row",
     alignItems: "center",
   },
@@ -133,8 +137,9 @@ export const styles = StyleSheet.create({
   categoryButton: {
     flexDirection: "row",
     alignItems: "center",
+    // alignContent: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 12,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
