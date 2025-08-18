@@ -30,18 +30,25 @@ const index = () => {
   const router = useRouter();
 
   const handleDelete = (id) => {
-    Alert.alert("Delete Transaction", "Are you sure you want to delete this transaction?", [
-      {text: "Cancel", style: "cancel"},
-      {text: "OK", style: 'destructive' ,onPress: () => deleteTransactions(id)},
-    ])
-  }
+    Alert.alert(
+      "Delete Transaction",
+      "Are you sure you want to delete this transaction?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "OK",
+          style: "destructive",
+          onPress: () => deleteTransactions(id),
+        },
+      ]
+    );
+  };
 
-  const onRefresh = async() => {
+  const onRefresh = async () => {
     setRefresh(true);
     await loadData();
     setRefresh(false);
-  }
-
+  };
 
   useEffect(() => {
     loadData();
@@ -107,9 +114,11 @@ const index = () => {
         renderItem={({ item }) => (
           <TransactionItem item={item} onDelete={() => handleDelete(item.id)} />
         )}
-        ListEmptyComponent={<NoTransactionsFound/>}
-        showsVerticalScrollIndicator = {false}
-        refreshControl={<RefreshControl refreshing={refresh} onRefresh={() => onRefresh()} />}
+        ListEmptyComponent={<NoTransactionsFound />}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl refreshing={refresh} onRefresh={() => onRefresh()} />
+        }
       />
     </View>
   );

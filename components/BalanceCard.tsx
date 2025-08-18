@@ -1,7 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
 import { styles } from "@/assets/styles/home.styles";
 import { COLORS } from "@/constants/colors";
+import React from "react";
+import { Text, View } from "react-native";
 
 const BalanceCard = ({ summary }) => {
   return (
@@ -24,7 +24,7 @@ const BalanceCard = ({ summary }) => {
         <View style={styles.balanceStatItem}>
           <Text style={styles.balanceStatLabel}>Expenses</Text>
           <Text style={[styles.balanceStatAmount, { color: COLORS.expense }]}>
-            -${Math.abs(parseFloat(summary.expense)).toFixed(2)}
+            -${Math.abs(parseFloat(summary.expenses)).toFixed(2)}
           </Text>
         </View>
       </View>
